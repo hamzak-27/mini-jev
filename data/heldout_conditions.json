@@ -1,0 +1,24 @@
+{
+  "seed": 42,
+  "min_test_patients": 300,
+  "conditions": [
+    "Acute pulmonary edema",
+    "Acute rhinosinusitis",
+    "GERD",
+    "Panic attack",
+    "Pericarditis",
+    "Pulmonary embolism",
+    "Pulmonary neoplasm",
+    "Scombroid food poisoning"
+  ],
+  "severity": {
+    "Acute pulmonary edema": 1,
+    "Acute rhinosinusitis": 4,
+    "GERD": 3,
+    "Panic attack": 5,
+    "Pericarditis": 4,
+    "Pulmonary embolism": 2,
+    "Pulmonary neoplasm": 3,
+    "Scombroid food poisoning": 2
+  }
+}

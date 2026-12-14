@@ -1,0 +1,33 @@
+# E1: the default LoRA run. Experiment files override single values of this one.
+run_name: e1_lora_default
+seed: 42
+
+data:
+  max_findings: 6        # evidence budget; confirmed or lowered in the pilot. null = all
+  n_options: 10
+  max_hard_negatives: 5
+  none_prob: 0.10
+  max_tokens: 512
+  train_subset: train_fast
+
+model:
+  name: Qwen/Qwen3-0.6B
+  load_in_4bit: false
+
+lora:
+  r: 8
+  alpha: 16
+  target_modules: [q_proj, v_proj]
+  dropout: 0.05
+  use_dora: false
+  use_rslora: false
+
+train:
+  lr: 2.0e-4
+  weight_decay: 0.0
+  warmup_frac: 0.03
+  micro_batch: 8
+  grad_accum: 2
+  epochs: 1
+  grad_clip: 1.0
+  soft_label_lambda: 1.0  # 1.0 = hard labels only; E8 uses 0.5

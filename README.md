@@ -1,0 +1,42 @@
+# Mini-Jev
+
+LoRA fine-tuning of a small LLM (`Qwen/Qwen3-0.6B`) into a calibrated decision model. Given a patient
+description and ten lettered options, one forward pass gives a probability for each option.
+
+> **Research and teaching use only.** This is not a medical device and must not be used for clinical
+> decisions. All patients are synthetic (DDXPlus).
+
+The full specification is in [MINI_JEV_PROJECT_SPEC.md](MINI_JEV_PROJECT_SPEC.md).
+
+## Setup
+
+```
+uv venv --python 3.11 .venv
+uv pip install --python .venv/Scripts/python.exe -r requirements.txt
+```
+
+On Linux or Colab the interpreter is `.venv/bin/python`, or use `pip install -r requirements.txt` directly.
+
+## Data
+
+```
+.venv/Scripts/python.exe scripts/prepare_data.py
+.venv/Scripts/python.exe -m pytest
+```
+
+The script downloads [DDXPlus](https://huggingface.co/datasets/aai530-group6/ddxplus) (about 850 MB, CC-BY 4.0)
+at a pinned revision, chooses the eight held-out conditions and samples every subset. A patient's id is its row
+number in the source CSV. The chosen conditions and ids are stored in `data/heldout_conditions.json` and
+`data/splits/`, so every run uses the same patients.
+
+If the mirror is unavailable, the authors publish the original release on
+[figshare](https://figshare.com/articles/dataset/DDXPlus_Dataset/20043374). Check that its row order matches
+before using the stored ids.
+
+## Status
+
+- [x] Repository, configuration and data pipeline
+- [x] Scoring, LoRA from scratch, metrics, calibration
+- [ ] Training loop and pilot
+- [ ] Experiments E0 to E9
+- [ ] Task and solution notebooks

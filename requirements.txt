@@ -1,0 +1,15 @@
+# Exact versions are pinned after the pilot (spec section 3).
+torch
+transformers
+peft
+accelerate
+huggingface_hub
+numpy
+pandas
+pyarrow
+scikit-learn
+matplotlib
+pyyaml
+tqdm
+pytest
+# bitsandbytes   # QLoRA runs (E4) only
