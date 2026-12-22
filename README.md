@@ -24,7 +24,7 @@ On Linux or Colab the interpreter is `.venv/bin/python`, or use `pip install -r 
 .venv/Scripts/python.exe -m pytest
 ```
 
-The script downloads [DDXPlus](https://huggingface.co/datasets/aai530-group6/ddxplus) (about 850 MB, CC-BY 4.0)
+The subsets are already in `data/subsets/`, so this step is only needed to rebuild them. The script downloads [DDXPlus](https://huggingface.co/datasets/aai530-group6/ddxplus) (about 850 MB, CC-BY 4.0)
 at a pinned revision, chooses the eight held-out conditions and samples every subset. A patient's id is its row
 number in the source CSV. The chosen conditions and ids are stored in `data/heldout_conditions.json` and
 `data/splits/`, so every run uses the same patients.
@@ -33,10 +33,18 @@ If the mirror is unavailable, the authors publish the original release on
 [figshare](https://figshare.com/articles/dataset/DDXPlus_Dataset/20043374). Check that its row order matches
 before using the stored ids.
 
+## Pilot run (Colab T4)
+
+[Open the pilot notebook in Colab](https://colab.research.google.com/github/hamzak-27/mini-jev/blob/main/notebooks/00_pilot_colab.ipynb),
+choose a T4 GPU runtime and run all cells (about 15 minutes). It writes `outputs/pilot/report.md`.
+
+Locally, `python scripts/pilot.py --smoke` runs a tiny version on CPU to check the code.
+
 ## Status
 
 - [x] Repository, configuration and data pipeline
 - [x] Scoring, LoRA from scratch, metrics, calibration
-- [ ] Training loop and pilot
+- [x] Training loop and pilot script
+- [ ] Pilot run on a T4
 - [ ] Experiments E0 to E9
 - [ ] Task and solution notebooks

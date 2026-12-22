@@ -19,12 +19,14 @@ class DataConfig:
     none_prob: float = 0.10
     max_tokens: int = 512
     train_subset: str = "train_fast"
+    prompt_format: str = "plain"  # "plain" or "chat"; fixed after the pilot
 
 
 @dataclass
 class ModelConfig:
     name: str = "Qwen/Qwen3-0.6B"
     load_in_4bit: bool = False
+    dtype: str = "float32"  # base weights; LoRA weights stay float32
 
 
 @dataclass
@@ -47,6 +49,11 @@ class TrainConfig:
     epochs: int = 1
     grad_clip: float = 1.0
     soft_label_lambda: float = 1.0
+    max_steps: Optional[int] = None  # caps optimizer steps (pilot, task notebook)
+    log_every: int = 20
+    eval_every: int = 100
+    eval_size: int = 500  # val examples scored during training
+    eval_batch: int = 32
 
 
 @dataclass

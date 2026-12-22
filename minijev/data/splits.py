@@ -11,7 +11,7 @@ from minijev.config import ROOT
 from minijev.data.ddxplus import REPO_ID, REVISION, Condition, load_patients
 
 SPLIT_DIR = ROOT / "data" / "splits"
-CACHE_DIR = ROOT / "data" / "cache"
+SUBSET_DIR = ROOT / "data" / "subsets"  # small, committed: no download needed
 HELDOUT_FILE = ROOT / "data" / "heldout_conditions.json"
 
 # Columns that make two patients identical.
@@ -114,14 +114,14 @@ def load_heldout() -> list[str]:
 
 
 def load_subset(name: str) -> pd.DataFrame:
-    """Patients of a subset, indexed by `patient_id`. Rows are cached as parquet."""
+    """Patients of a subset, indexed by `patient_id`. Rows are stored as parquet."""
     ids = json.loads((SPLIT_DIR / f"{name}.json").read_text(encoding="utf-8"))["patient_ids"]
-    cache = CACHE_DIR / f"{name}.parquet"
+    cache = SUBSET_DIR / f"{name}.parquet"
     if cache.exists():
         df = pd.read_parquet(cache)
         if list(df.index) == ids:
             return df
     df = load_patients(SUBSET_SOURCE[name]).loc[ids]
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    SUBSET_DIR.mkdir(parents=True, exist_ok=True)
     df.to_parquet(cache)
     return df

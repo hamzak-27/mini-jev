@@ -40,11 +40,11 @@ def main() -> None:
           f"{len(frames['validate']) - len(validate):,} validate")
     pathologies = [df["PATHOLOGY"] for df in (train, validate, frames["test"])]
     subsets = splits.make_subsets(*pathologies, seen, heldout, SEED)
-    splits.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    splits.SUBSET_DIR.mkdir(parents=True, exist_ok=True)
     for name, ids in subsets.items():
         rows = frames[splits.SUBSET_SOURCE[name]].loc[ids]
         splits.save_subset(name, ids, SEED)
-        rows.to_parquet(splits.CACHE_DIR / f"{name}.parquet")
+        rows.to_parquet(splits.SUBSET_DIR / f"{name}.parquet")
         per = rows["PATHOLOGY"].value_counts()
         print(f"{name}: {len(ids):,} patients, {len(per)} conditions, {per.min()}-{per.max()} each")
 

@@ -1,7 +1,6 @@
 .venv/
 outputs/
 data/raw/
-data/cache/
 __pycache__/
 *.pyc
 .pytest_cache/

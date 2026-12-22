@@ -1,8 +1,9 @@
-# Exact versions are pinned after the pilot (spec section 3).
-torch
-transformers
-peft
-accelerate
+# torch is left to the platform (Colab ships a CUDA build); tested with 2.15.
+# transformers, peft and accelerate are pinned: scoring relies on `logits_to_keep`.
+# All pins are reviewed after the pilot (spec section 3).
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0
 huggingface_hub
 numpy
 pandas
