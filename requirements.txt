@@ -1,6 +1,7 @@
-# torch is left to the platform (Colab ships a CUDA build); tested with 2.15.
+# torch is left to the platform (Colab ships a CUDA build). Pilot ran on Colab with
+# Python 3.13, torch 2.14.1+cu130; local tests use torch 2.15 (CPU).
 # transformers, peft and accelerate are pinned: scoring relies on `logits_to_keep`.
-# All pins are reviewed after the pilot (spec section 3).
+# Pins confirmed by the pilot (docs/pilot/report.md).
 transformers==5.27.1
 peft==0.22.0
 accelerate==1.16.0

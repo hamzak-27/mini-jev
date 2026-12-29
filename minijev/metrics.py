@@ -108,6 +108,20 @@ def changed_after_shuffle(first: list[str], second: list[str]) -> float:
     return float(np.mean([a != b for a, b in zip(first, second)]))
 
 
+def accuracy_real_options(probs: np.ndarray, examples: list[dict[str, Any]]) -> Optional[float]:
+    """Accuracy on examples whose answer is listed, choosing among real conditions only.
+
+    Separates "picks the wrong condition" from "abstains with none of these".
+    """
+    hits = []
+    for p, ex in zip(probs, examples):
+        if ex["is_none_case"]:
+            continue
+        masked = np.where([o == NONE_OPTION for o in ex["options"]], -np.inf, p)
+        hits.append(int(np.argmax(masked)) == ex["label_idx"])
+    return float(np.mean(hits)) if hits else None
+
+
 def _ratio(part: int, whole: int) -> Optional[float]:
     return part / whole if whole else None
 
@@ -142,6 +156,7 @@ def evaluate(examples: list[dict[str, Any]], probs: np.ndarray) -> dict[str, Any
         "n": len(examples),
         "accuracy": float(correct.mean()),
         "top3_accuracy": top_k_accuracy(probs, labels, 3),
+        "accuracy_real_options": accuracy_real_options(probs, examples),
         # Averaged over the answers that occur; 'none of these' is its own class.
         "macro_f1": float(f1_score(answers, predicted, labels=sorted(set(answers)), average="macro", zero_division=0)),
         "none_recall": _ratio(int((said_none & is_none).sum()), int(is_none.sum())),

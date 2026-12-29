@@ -60,6 +60,7 @@ class TrainConfig:
 class Config:
     run_name: str = "e1_lora_default"
     seed: int = 42
+    method: str = "lora"  # "zero_shot", "contextual" (E0b) or "lora"
     data: DataConfig = field(default_factory=DataConfig)
     model: ModelConfig = field(default_factory=ModelConfig)
     lora: LoraSettings = field(default_factory=LoraSettings)

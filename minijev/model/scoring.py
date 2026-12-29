@@ -23,17 +23,26 @@ def score_options(model: Any, tokenizer: Any, prompts: list[str], letter_ids: li
     return logits[:, -1, letter_ids].float()
 
 
+def _on_cuda(model: Any) -> bool:
+    return next(model.parameters()).device.type == "cuda"
+
+
 @torch.no_grad()
 def predict_logits(
     model: Any, tokenizer: Any, prompts: list[str], letter_ids: list[int], batch_size: int = 32
 ) -> np.ndarray:
-    """Option logits for many prompts, in the order given. Batches are grouped by length."""
+    """Option logits for many prompts, in the order given. Batches are grouped by length.
+
+    On CUDA this runs under fp16 autocast, as training does.
+    """
     was_training = model.training
     model.eval()
     order = sorted(range(len(prompts)), key=lambda i: len(prompts[i]))
     out = np.empty((len(prompts), len(letter_ids)), dtype=np.float64)
     for start in range(0, len(order), batch_size):
         idx = order[start : start + batch_size]
-        out[idx] = score_options(model, tokenizer, [prompts[i] for i in idx], letter_ids).cpu().numpy()
+        with torch.autocast("cuda", dtype=torch.float16, enabled=_on_cuda(model)):
+            logits = score_options(model, tokenizer, [prompts[i] for i in idx], letter_ids)
+        out[idx] = logits.cpu().numpy()
     model.train(was_training)
     return out

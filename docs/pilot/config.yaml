@@ -1,0 +1,37 @@
+run_name: pilot
+seed: 42
+data:
+  max_findings: 6
+  n_options: 10
+  max_hard_negatives: 5
+  none_prob: 0.1
+  max_tokens: 512
+  train_subset: train_fast
+  prompt_format: plain
+model:
+  name: Qwen/Qwen3-0.6B
+  load_in_4bit: false
+  dtype: float32
+lora:
+  r: 8
+  alpha: 16
+  target_modules:
+  - q_proj
+  - v_proj
+  dropout: 0.05
+  use_dora: false
+  use_rslora: false
+train:
+  lr: 0.0002
+  weight_decay: 0.0
+  warmup_frac: 0.03
+  micro_batch: 8
+  grad_accum: 2
+  epochs: 1
+  grad_clip: 1.0
+  soft_label_lambda: 1.0
+  max_steps: 300
+  log_every: 20
+  eval_every: 100
+  eval_size: 500
+  eval_batch: 32

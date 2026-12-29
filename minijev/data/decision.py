@@ -43,6 +43,21 @@ def format_prompt(patient_text: str, options: list[str]) -> str:
     )
 
 
+def reshuffle_options(example: dict[str, Any], rng: np.random.Generator) -> dict[str, Any]:
+    """Same patient text and options, new letter order (letter-bias check)."""
+    order = rng.permutation(len(example["options"]))
+    patient_text = example["prompt"].split("\nOptions:\n")[0].split("\n", 1)[1]
+    options = [example["options"][i] for i in order]
+    return {
+        **example,
+        "prompt": format_prompt(patient_text, options),
+        "options": options,
+        "label_idx": int(np.flatnonzero(order == example["label_idx"])[0]),
+        "severity_by_option": [example["severity_by_option"][i] for i in order],
+        "differential_over_options": [example["differential_over_options"][i] for i in order],
+    }
+
+
 def letter_token_ids(tokenizer: Any, letters: str = LETTERS) -> list[int]:
     """Ids of ' A' ... ' J' as they follow 'Answer:'. Raises if any is not one token."""
     prefix = tokenizer.encode("Answer:", add_special_tokens=False)

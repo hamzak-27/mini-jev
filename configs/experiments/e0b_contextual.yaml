@@ -1,0 +1,3 @@
+# Zhao et al. 2021: divide out the letter bias measured on prompts without a patient.
+run_name: e0b_contextual
+method: contextual

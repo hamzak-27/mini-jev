@@ -1,15 +1,16 @@
 # E1: the default LoRA run. Experiment files override single values of this one.
 run_name: e1_lora_default
 seed: 42
+method: lora             # zero_shot, contextual (E0b) or lora
 
 data:
-  max_findings: 6        # evidence budget; confirmed or lowered in the pilot. null = all
+  max_findings: 6        # evidence budget; confirmed by the pilot (E1 81%, not saturated). null = all
   n_options: 10
   max_hard_negatives: 5
   none_prob: 0.10
   max_tokens: 512
   train_subset: train_fast
-  prompt_format: plain   # plain or chat; fixed after the pilot
+  prompt_format: plain   # fixed by the pilot: chat was worse zero-shot
 
 model:
   name: Qwen/Qwen3-0.6B

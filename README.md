@@ -35,7 +35,7 @@ before using the stored ids.
 
 ## Pilot run (Colab T4)
 
-[Open the pilot notebook in Colab](https://colab.research.google.com/github/hamzak-27/mini-jev/blob/main/notebooks/00_pilot_colab.ipynb),
+[Open the pilot notebook in Colab](https://colab.research.google.com/github/hamzak-27/mini-jev/blob/main/notebooks/runs/00_pilot.ipynb),
 choose a T4 GPU runtime and run all cells (about 15 minutes). It writes `outputs/pilot/report.md`.
 
 Locally, `python scripts/pilot.py --smoke` runs a tiny version on CPU to check the code.
@@ -45,6 +45,7 @@ Locally, `python scripts/pilot.py --smoke` runs a tiny version on CPU to check t
 - [x] Repository, configuration and data pipeline
 - [x] Scoring, LoRA from scratch, metrics, calibration
 - [x] Training loop and pilot script
-- [ ] Pilot run on a T4
-- [ ] Experiments E0 to E9
+- [x] Pilot run on a T4: plain prompt, `max_findings = 6`, E0 7.9% → E1 81.2% (see `docs/pilot/report.md`)
+- [x] Experiment runner; E0, E0b, E1 configs and Colab notebook (`notebooks/runs/01_e0_e1.ipynb`)
+- [ ] Experiments E0 to E9 run
 - [ ] Task and solution notebooks

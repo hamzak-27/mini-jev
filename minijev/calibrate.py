@@ -19,7 +19,7 @@ def fit_temperature(logits: np.ndarray, labels: np.ndarray) -> float:
     """The T > 0 that minimises the NLL of softmax(logits / T). Fit on `val` only.
 
     Optimises log T with L-BFGS. If that fails or leaves [T_MIN, T_MAX], uses
-    a grid search over 0.25 to 5.
+    a grid search over the same range.
     """
     z = torch.as_tensor(np.asarray(logits), dtype=torch.float64)
     y = torch.as_tensor(np.asarray(labels), dtype=torch.long)
@@ -36,7 +36,7 @@ def fit_temperature(logits: np.ndarray, labels: np.ndarray) -> float:
     temperature = float(torch.exp(log_t.detach()))
     if np.isfinite(temperature) and T_MIN <= temperature <= T_MAX:
         return temperature
-    grid = np.geomspace(0.25, 5.0, 400)
+    grid = np.geomspace(T_MIN, T_MAX, 600)
     return float(min(grid, key=lambda t: cross_entropy(z / t, y).item()))
 
 

@@ -1,0 +1,3 @@
+# The default run: r=8 on q_proj and v_proj, hard labels, train_fast (configs/default.yaml).
+run_name: e1_lora_default
+method: lora
