@@ -1,0 +1,5 @@
+# E9 evidence budget: at most 3 findings per patient.
+run_name: e9_findings3
+method: lora
+data:
+  max_findings: 3

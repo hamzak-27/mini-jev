@@ -1,0 +1,5 @@
+# E8 soft labels: 0.5 * CE(hard) + 0.5 * KL(differential || model), spec 7.2.
+run_name: e8_soft_labels
+method: lora
+train:
+  soft_label_lambda: 0.5

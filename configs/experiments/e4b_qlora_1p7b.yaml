@@ -1,0 +1,6 @@
+# E4b QLoRA, larger model: Qwen3-1.7B in 4-bit NF4. Only the model size changes vs E4a.
+run_name: e4b_qlora_1p7b
+method: lora
+model:
+  name: Qwen/Qwen3-1.7B
+  load_in_4bit: true

@@ -1,0 +1,5 @@
+# E4a QLoRA, same model: Qwen3-0.6B in 4-bit NF4. Only the quantisation changes vs E1.
+run_name: e4a_qlora_0p6b
+method: lora
+model:
+  load_in_4bit: true

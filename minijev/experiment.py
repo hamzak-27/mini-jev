@@ -143,9 +143,9 @@ def run_experiment(
         if is_lora and not cfg.model.load_in_4bit:
             probe = predict(model, tokenizer, letter_ids, examples["test_seen"][:32], fmt, batch)
             model = model.merge_and_unload()
-            lat["merge_max_abs_logit_diff"] = float(
-                np.abs(probe - predict(model, tokenizer, letter_ids, examples["test_seen"][:32], fmt, batch)).max()
-            )
+            merged = predict(model, tokenizer, letter_ids, examples["test_seen"][:32], fmt, batch)
+            lat["merge_max_abs_logit_diff"] = float(np.abs(probe - merged).max())  # fp16 rounding on CUDA
+            lat["merge_argmax_agreement"] = float((probe.argmax(1) == merged.argmax(1)).mean())
             for b in (1, 32):
                 lat[f"scoring_merged_b{b}"] = scoring_latency(model, tokenizer, prompts, letter_ids, b)
         labels = _labels(examples["test_seen"][:N_LATENCY])

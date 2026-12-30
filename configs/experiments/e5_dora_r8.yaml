@@ -1,0 +1,7 @@
+# E5 DoRA at r=8 (alpha=2r).
+run_name: e5_dora_r8
+method: lora
+lora:
+  r: 8
+  alpha: 16
+  use_dora: true

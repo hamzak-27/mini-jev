@@ -47,5 +47,8 @@ Locally, `python scripts/pilot.py --smoke` runs a tiny version on CPU to check t
 - [x] Training loop and pilot script
 - [x] Pilot run on a T4: plain prompt, `max_findings = 6`, E0 7.9% → E1 81.2% (see `docs/pilot/report.md`)
 - [x] Experiment runner; E0, E0b, E1 configs and Colab notebook (`notebooks/runs/01_e0_e1.ipynb`)
-- [ ] Experiments E0 to E9 run
+- [x] E0, E0b, E1 run on a T4: E1 81.6% on test_seen, 37.5% on unseen conditions, "none" recall 38% (`docs/results/`)
+- [x] E2 to E9 configs, resumable batch runner and four Colab notebooks (`notebooks/runs/02_*` to `05_*`)
+- [x] Aggregation and plots (`scripts/aggregate_results.py` → `docs/results/summary.md`, `docs/figures/`)
+- [ ] Experiments E2 to E9 run
 - [ ] Task and solution notebooks

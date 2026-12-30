@@ -37,7 +37,8 @@ def load_base(cfg: ModelConfig, device: Optional[str] = None) -> Any:
         model = AutoModelForCausalLM.from_pretrained(
             cfg.name, quantization_config=quant, dtype=torch.float16, device_map={"": 0}
         )
-        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+        # No gradient checkpointing: E1 has none, so E4a differs from E1 only by the quantisation.
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=False)
     else:
         model = AutoModelForCausalLM.from_pretrained(cfg.name, dtype=getattr(torch, cfg.dtype)).to(device)
     model.requires_grad_(False)

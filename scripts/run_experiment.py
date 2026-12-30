@@ -24,7 +24,8 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=None, help="overrides the config seed")
     parser.add_argument("--latency", action="store_true", help="also measure latency (spec 9.4)")
     parser.add_argument("--smoke", action="store_true", help="tiny sizes, to check the code runs")
-    parser.add_argument("--out", default=None)
+    parser.add_argument("--out", default=None, help="run folder (default outputs/<run_name>)")
+    parser.add_argument("--out-root", default=None, help="parent folder; the run goes to <out-root>/<run_name>")
     args = parser.parse_args()
 
     cfg = load_config(args.config)
@@ -37,7 +38,8 @@ def main() -> None:
         limit = 12
         cfg.train.max_steps, cfg.train.micro_batch, cfg.train.grad_accum = 2, 2, 1
         cfg.train.eval_size, cfg.train.eval_every, cfg.train.log_every = 6, 2, 1
-    out = Path(args.out) if args.out else ROOT / "outputs" / cfg.run_name
+    root = Path(args.out_root) if args.out_root else ROOT / "outputs"
+    out = Path(args.out) if args.out else root / cfg.run_name
     run_experiment(cfg, out, latency=args.latency, limit=limit)
     print(f"\nWrote {out}")
 

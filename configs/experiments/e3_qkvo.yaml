@@ -1,0 +1,5 @@
+# E3 target modules: all attention projections.
+run_name: e3_qkvo
+method: lora
+lora:
+  target_modules: [q_proj, k_proj, v_proj, o_proj]

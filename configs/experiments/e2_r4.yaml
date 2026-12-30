@@ -1,0 +1,6 @@
+# E2 rank sweep: r=4, alpha=2r (scale 2, as in E1).
+run_name: e2_r4
+method: lora
+lora:
+  r: 4
+  alpha: 8

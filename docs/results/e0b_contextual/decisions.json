@@ -1,0 +1,178 @@
+[
+  {
+    "subset": "test_seen",
+    "patient_id": 44,
+    "true_condition": "Epiglottitis",
+    "answer_listed": true,
+    "top_option": "none of these",
+    "top_prob": 0.20215614988015126,
+    "probs": {
+      "HIV (initial infection)": 0.0967295387773772,
+      "Epiglottitis": 0.07285058178486492,
+      "Possible NSTEMI / STEMI": 0.1374787174149201,
+      "Guillain-Barr\u00e9 syndrome": 0.08067861195446893,
+      "Acute laryngitis": 0.10045601112386617,
+      "Acute dystonic reactions": 0.08767492537278201,
+      "none of these": 0.20215614988015126,
+      "Anemia": 0.05048820663715124,
+      "Laryngospasm": 0.055074252712261,
+      "Myasthenia gravis": 0.11641300434215726
+    },
+    "severe_mass": 0.43375708923929696,
+    "action": "escalate"
+  },
+  {
+    "subset": "test_seen",
+    "patient_id": 58,
+    "true_condition": "Laryngospasm",
+    "answer_listed": true,
+    "top_option": "Chagas",
+    "top_prob": 0.15311736447189989,
+    "probs": {
+      "none of these": 0.11841047445123291,
+      "Unstable angina": 0.10651801060536101,
+      "Spontaneous rib fracture": 0.08083144015152703,
+      "Possible NSTEMI / STEMI": 0.14196811648844587,
+      "Bronchiectasis": 0.09876189673127912,
+      "Pneumonia": 0.0679302135362277,
+      "Laryngospasm": 0.0741005869742881,
+      "Bronchitis": 0.0861963542919546,
+      "Acute laryngitis": 0.07216554229778384,
+      "Chagas": 0.15311736447189989
+    },
+    "severe_mass": 0.32258671406809497,
+    "action": "escalate"
+  },
+  {
+    "subset": "test_seen",
+    "patient_id": 184,
+    "true_condition": "Chronic rhinosinusitis",
+    "answer_listed": true,
+    "top_option": "Atrial fibrillation",
+    "top_prob": 0.1365334266005955,
+    "probs": {
+      "Cluster headache": 0.11216866878825808,
+      "none of these": 0.1309726142796841,
+      "Acute laryngitis": 0.10800770880482284,
+      "Bronchitis": 0.08042732364821262,
+      "Viral pharyngitis": 0.12516425581121962,
+      "Chronic rhinosinusitis": 0.08674355998478765,
+      "Chagas": 0.06386472725213933,
+      "URTI": 0.08012387335763693,
+      "Influenza": 0.07599384147264332,
+      "Atrial fibrillation": 0.1365334266005955
+    },
+    "severe_mass": 0.0,
+    "action": "escalate"
+  },
+  {
+    "subset": "test_seen",
+    "patient_id": 196,
+    "true_condition": "Pneumonia",
+    "answer_listed": true,
+    "top_option": "none of these",
+    "top_prob": 0.22251718481142582,
+    "probs": {
+      "Guillain-Barr\u00e9 syndrome": 0.09723785419175518,
+      "Myocarditis": 0.08233820445155211,
+      "Localized edema": 0.07548188265396989,
+      "Unstable angina": 0.09650548639786313,
+      "Bronchiectasis": 0.13561362191067153,
+      "none of these": 0.22251718481142582,
+      "Anaphylaxis": 0.05903824561329648,
+      "Pneumonia": 0.06039257271337093,
+      "Bronchitis": 0.04795578180948387,
+      "Possible NSTEMI / STEMI": 0.12291916544661112
+    },
+    "severe_mass": 0.45803895610107803,
+    "action": "escalate"
+  },
+  {
+    "subset": "test_unseen",
+    "patient_id": 258,
+    "true_condition": "Acute rhinosinusitis",
+    "answer_listed": true,
+    "top_option": "none of these",
+    "top_prob": 0.188789856779386,
+    "probs": {
+      "Chronic rhinosinusitis": 0.11769784270158959,
+      "Acute laryngitis": 0.08126129549040968,
+      "none of these": 0.188789856779386,
+      "Laryngospasm": 0.07477677908378891,
+      "Pulmonary neoplasm": 0.09632952022158042,
+      "Bronchitis": 0.064040958579257,
+      "Viral pharyngitis": 0.05982842384565085,
+      "Pulmonary embolism": 0.06005500990346178,
+      "Acute rhinosinusitis": 0.11769784270158959,
+      "Cluster headache": 0.13952247069328622
+    },
+    "severe_mass": 0.13483178898725068,
+    "action": "escalate"
+  },
+  {
+    "subset": "test_unseen",
+    "patient_id": 348,
+    "true_condition": "Acute pulmonary edema",
+    "answer_listed": true,
+    "top_option": "URTI",
+    "top_prob": 0.13622139978538197,
+    "probs": {
+      "Acute pulmonary edema": 0.11799441509310743,
+      "none of these": 0.09693799383033487,
+      "Possible NSTEMI / STEMI": 0.12968910186524568,
+      "Unstable angina": 0.11578519878741982,
+      "Inguinal hernia": 0.08115868648377741,
+      "Scombroid food poisoning": 0.0671816935923721,
+      "Stable angina": 0.10494683207704866,
+      "Pulmonary embolism": 0.07164065185484933,
+      "Pericarditis": 0.07844402663046278,
+      "URTI": 0.13622139978538197
+    },
+    "severe_mass": 0.6072378932700431,
+    "action": "escalate"
+  },
+  {
+    "subset": "test_none",
+    "patient_id": 211,
+    "true_condition": "Acute rhinosinusitis",
+    "answer_listed": false,
+    "top_option": "none of these",
+    "top_prob": 0.24332404137002347,
+    "probs": {
+      "Unstable angina": 0.1279673602177698,
+      "Bronchitis": 0.10673294971051596,
+      "Viral pharyngitis": 0.10473458247704516,
+      "none of these": 0.24332404137002347,
+      "Pulmonary neoplasm": 0.08379747120041954,
+      "SLE": 0.05243997063342093,
+      "Acute laryngitis": 0.04300056628980819,
+      "Guillain-Barr\u00e9 syndrome": 0.05283793086385001,
+      "Cluster headache": 0.06287284882556826,
+      "Chronic rhinosinusitis": 0.12229227841157854
+    },
+    "severe_mass": 0.1808052910816198,
+    "action": "escalate"
+  },
+  {
+    "subset": "test_none",
+    "patient_id": 487,
+    "true_condition": "Tuberculosis",
+    "answer_listed": false,
+    "top_option": "none of these",
+    "top_prob": 0.3584582161077513,
+    "probs": {
+      "Pneumonia": 0.08818095565153851,
+      "Stable angina": 0.06516888677432985,
+      "Bronchiectasis": 0.06691632334046854,
+      "Bronchospasm / acute asthma exacerbation": 0.09655508505762864,
+      "Atrial fibrillation": 0.08206970222701726,
+      "Guillain-Barr\u00e9 syndrome": 0.05414993278404056,
+      "Acute rhinosinusitis": 0.052437699611709056,
+      "Myocarditis": 0.06251465068330367,
+      "Bronchitis": 0.07354854776221245,
+      "none of these": 0.3584582161077513
+    },
+    "severe_mass": 0.18183347024167407,
+    "action": "escalate"
+  }
+]

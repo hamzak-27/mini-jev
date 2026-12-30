@@ -1,0 +1,5 @@
+# E1 on train_full (5x the data). Reported separately from the train_fast runs.
+run_name: e1_train_full
+method: lora
+data:
+  train_subset: train_full

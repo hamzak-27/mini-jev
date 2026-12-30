@@ -1,0 +1,5 @@
+# E3 target modules: q_proj only.
+run_name: e3_q
+method: lora
+lora:
+  target_modules: [q_proj]
