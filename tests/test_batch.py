@@ -55,3 +55,8 @@ def test_summary_mean_and_std_over_seeds():
     assert abs(s.loc["e2_r4", "seen_acc_std"] - 0.1) < 1e-12
     assert pd.isna(s.loc["e0_zero_shot", "seen_acc_std"])
     assert "0.800 ± 0.100" in aggregate.summary_markdown(s)
+
+
+def test_run_names_work_from_any_folder(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    assert batch.run_name("configs/experiments/e2_r4.yaml", 43, False) == "e2_r4_seed43"

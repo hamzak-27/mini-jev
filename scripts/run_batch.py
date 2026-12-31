@@ -42,7 +42,7 @@ GROUPS: dict[str, list[tuple[str, int]]] = {
 
 def run_name(config: str, seed: int, smoke: bool) -> str:
     """The folder name scripts/run_experiment.py will use."""
-    cfg = load_config(config)
+    cfg = load_config(ROOT / config)  # works from any folder (the notebooks zip from the Drive folder)
     name = cfg.run_name if seed == cfg.seed else f"{cfg.run_name}_seed{seed}"
     return name + ("_smoke" if smoke else "")
 
